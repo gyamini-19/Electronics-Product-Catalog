@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroMart - Electronics Product Catalog</title>
+    <meta name="description" content="Browse our catalog of premium electronic products including phones, laptops, and gadgets.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Electro<span>Mart</span></a>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search products...">
+                <button type="button" aria-label="Search" class="search-btn">🔍</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Discover Next-Gen Electronics</h1>
+                <p>Find the best deals on premium phones, laptops, and gadgets.</p>
+            </div>
+        </section>
+
+        <div class="catalog-layout">
+            <aside class="sidebar">
+                <div class="filter-group">
+                    <h3>Categories</h3>
+                    <ul class="category-list" id="categoryFilters">
+                        <li><button class="filter-btn active" data-category="All">All Products</button></li>
+                        <li><button class="filter-btn" data-category="Phones">📱 Phones</button></li>
+                        <li><button class="filter-btn" data-category="Laptops">💻 Laptops</button></li>
+                        <li><button class="filter-btn" data-category="Gadgets">⌚ Gadgets</button></li>
+                    </ul>
+                </div>
+
+                <div class="filter-group mt-4">
+                    <h3>Price Range</h3>
+                    <input type="range" id="priceRange" min="0" max="100000" step="5000" value="100000" class="price-slider">
+                    <p class="price-display">Up to: ₹<span id="priceValue">100,000</span></p>
+                </div>
+            </aside>
+
+            <section class="product-board">
+                <div class="results-header">
+                    <h2 id="currentCategoryTitle">All Products</h2>
+                    <span id="resultCount" class="result-count">0 items found</span>
+                </div>
+                <!-- Product grid -->
+                <div class="grid" id="productGrid">
+                    <!-- Products will be injected here by JavaScript -->
+                </div>
+                
+                <div id="noResults" class="no-results hidden">
+                    <h3>No products found</h3>
+                    <p>Try adjusting your search or filters.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Product Details Modal -->
+    <div id="productModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
